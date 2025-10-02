@@ -1,0 +1,511 @@
+/**
+ * Styles pour les Statistiques Avancées
+ */
+
+.statistics-container {
+    margin-top: 20px;
+}
+
+/* Sélecteur de compétition */
+.competition-selector {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.competition-selector label {
+    font-weight: 600;
+    margin-right: 10px;
+    color: #333;
+}
+
+.competition-selector select {
+    min-width: 300px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Onglets */
+.statistics-tabs {
+    display: flex;
+    background: #fff;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-button:hover {
+    background: #e9ecef;
+    color: #333;
+}
+
+.tab-button.active {
+    background: #fff;
+    color: #0073aa;
+    border-bottom-color: #0073aa;
+}
+
+/* Contenu des onglets */
+.tab-content {
+    display: none;
+    background: #fff;
+    padding: 20px;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* En-tête des statistiques */
+.statistics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.statistics-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 24px;
+}
+
+.statistics-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.statistics-actions select {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* Tableaux */
+.standings-table-wrapper,
+.players-table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.standings-table,
+.players-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.standings-table th,
+.standings-table td,
+.players-table th,
+.players-table td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.standings-table th,
+.players-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.standings-table td,
+.players-table td {
+    font-size: 14px;
+}
+
+/* Colonnes spéciales */
+.position {
+    font-weight: 600;
+    color: #666;
+    width: 50px;
+}
+
+.team-name,
+.player-name {
+    text-align: left;
+    font-weight: 500;
+    color: #333;
+}
+
+.wins {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.draws {
+    color: #ffc107;
+    font-weight: 600;
+}
+
+.losses {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.goals-for {
+    color: #007bff;
+    font-weight: 600;
+}
+
+.goals-against {
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.goal-difference.positive {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.goal-difference.negative {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.points {
+    font-weight: 700;
+    color: #333;
+    font-size: 16px;
+}
+
+.stat-value {
+    font-weight: 600;
+    color: #007bff;
+}
+
+.average {
+    color: #666;
+    font-size: 13px;
+}
+
+/* Équipes et joueurs en tête */
+.top-team {
+    background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+}
+
+.top-player {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+}
+
+/* Messages d'état */
+.no-data,
+.loading,
+.error {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-style: italic;
+}
+
+.loading {
+    color: #0073aa;
+}
+
+.error {
+    color: #dc3545;
+}
+
+/* Grille de statistiques */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: center;
+    border-left: 4px solid #0073aa;
+}
+
+.stat-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #666;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+}
+
+/* Graphiques */
+.standings-chart,
+.players-chart {
+    height: 400px;
+    margin-top: 20px;
+}
+
+.teams-charts,
+.matches-charts,
+.analytics-charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.chart-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.chart-container h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    color: #333;
+    text-align: center;
+}
+
+.chart-container canvas {
+    max-height: 300px;
+}
+
+/* Analytics */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.analytics-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-top: 4px solid #28a745;
+}
+
+.analytics-card h3 {
+    margin: 0 0 15px 0;
+    font-size: 18px;
+    color: #333;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.analytics-content {
+    color: #666;
+    line-height: 1.6;
+}
+
+.analytics-content p {
+    margin: 0 0 10px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .statistics-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-button {
+        border-bottom: 1px solid #ddd;
+        border-right: none;
+    }
+    
+    .tab-button.active {
+        border-bottom-color: #0073aa;
+        border-right: 3px solid #0073aa;
+    }
+    
+    .statistics-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .statistics-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .teams-charts,
+    .matches-charts,
+    .analytics-charts {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .standings-table th,
+    .standings-table td,
+    .players-table th,
+    .players-table td {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    
+    .competition-selector select {
+        min-width: 200px;
+    }
+}
+
+/* Animations */
+.stat-card,
+.analytics-card,
+.chart-container {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover,
+.analytics-card:hover,
+.chart-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* États de chargement */
+.loading-overlay {
+    position: relative;
+}
+
+.loading-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.loading-overlay::before {
+    content: 'Chargement...';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 11;
+    color: #0073aa;
+    font-weight: 600;
+}
+
+/* Notifications */
+.statistics-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 500;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+}
+
+.statistics-notification.show {
+    transform: translateX(0);
+}
+
+.statistics-notification.success {
+    background: #28a745;
+}
+
+.statistics-notification.error {
+    background: #dc3545;
+}
+
+.statistics-notification.info {
+    background: #0073aa;
+}
+
+/* Boutons personnalisés */
+.button-refresh {
+    background: #6c757d;
+    border-color: #6c757d;
+    color: #fff;
+}
+
+.button-refresh:hover {
+    background: #5a6268;
+    border-color: #545b62;
+}
+
+.button-export {
+    background: #28a745;
+    border-color: #28a745;
+    color: #fff;
+}
+
+.button-export:hover {
+    background: #218838;
+    border-color: #1e7e34;
+}
+
+/* Indicateurs de performance */
+.performance-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.performance-indicator.excellent {
+    background: #28a745;
+}
+
+.performance-indicator.good {
+    background: #ffc107;
+}
+
+.performance-indicator.average {
+    background: #fd7e14;
+}
+
+.performance-indicator.poor {
+    background: #dc3545;
+} 

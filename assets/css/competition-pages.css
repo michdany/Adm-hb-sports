@@ -1,0 +1,497 @@
+/**
+ * Styles pour la page de gestion des groupes et phases
+ */
+
+/* Layout principal */
+.competition-selector {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.competition-selector label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.competition-selector select {
+    min-width: 300px;
+}
+
+.competition-management {
+    margin-top: 20px;
+}
+
+/* Onglets */
+.nav-tab-wrapper {
+    margin-bottom: 20px;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-top: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Configuration des groupes */
+.groups-config {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.groups-config label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.groups-config input[type="number"] {
+    width: 80px;
+    margin-right: 15px;
+}
+
+.groups-container {
+    margin-bottom: 20px;
+}
+
+.group {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 2px solid #e1e1e1;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.group h4 {
+    margin: 0 0 15px 0;
+    padding: 10px;
+    background: #0073aa;
+    color: white;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.group.error {
+    border-color: #dc3232;
+    background: #fff5f5;
+}
+
+.group-teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.team-checkbox {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.team-checkbox:hover {
+    background: #f0f8ff;
+    border-color: #0073aa;
+}
+
+.team-checkbox input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+.team-checkbox input[type="checkbox"]:checked + span {
+    font-weight: bold;
+    color: #0073aa;
+}
+
+/* Configuration de la phase finale */
+.playoffs-config {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.playoffs-config label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.playoffs-config select {
+    min-width: 200px;
+}
+
+/* Système de repêchage */
+.playoffs-repechage {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f0f8ff;
+    border: 1px solid #0073aa;
+    border-radius: 4px;
+}
+
+.playoffs-repechage h4 {
+    margin: 0 0 15px 0;
+    color: #0073aa;
+    font-size: 16px;
+}
+
+.playoffs-repechage label {
+    display: block;
+    margin: 10px 0;
+    font-weight: normal;
+}
+
+.playoffs-repechage .description {
+    margin: 10px 0;
+    font-style: italic;
+    color: #666;
+}
+
+.repechage-options {
+    margin-top: 15px;
+    padding: 15px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.repechage-options h5 {
+    margin: 0 0 10px 0;
+    color: #0073aa;
+    font-size: 14px;
+}
+
+.repechage-options label {
+    display: block;
+    margin: 8px 0;
+    padding: 5px;
+    border-radius: 3px;
+    transition: background-color 0.2s ease;
+}
+
+.repechage-options label:hover {
+    background: #f0f8ff;
+}
+
+.playoffs-advancement {
+    margin-bottom: 20px;
+}
+
+.playoffs-advancement h4 {
+    margin-bottom: 15px;
+    color: #0073aa;
+}
+
+.qualified-teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.group-qualified {
+    padding: 15px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.group-qualified h5 {
+    margin: 0 0 10px 0;
+    color: #0073aa;
+    font-size: 14px;
+}
+
+.group-qualified label {
+    display: flex;
+    align-items: center;
+    font-weight: normal;
+}
+
+.group-qualified input[type="number"] {
+    width: 60px;
+    margin-right: 8px;
+}
+
+/* Configuration des matches */
+.matches-config {
+    margin-bottom: 20px;
+}
+
+.matches-config h4 {
+    margin: 20px 0 10px 0;
+    color: #0073aa;
+    font-size: 16px;
+}
+
+.matches-config label {
+    display: block;
+    margin: 10px 0;
+    padding: 10px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.matches-config label:hover {
+    background: #f0f8ff;
+}
+
+.matches-config input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+/* Résultats de génération */
+.generation-results {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f0f8ff;
+    border: 1px solid #0073aa;
+    border-radius: 4px;
+}
+
+.generation-results h4 {
+    margin: 0 0 10px 0;
+    color: #0073aa;
+}
+
+.generation-results p {
+    margin: 5px 0;
+}
+
+/* Messages */
+.notice {
+    margin: 20px 0;
+}
+
+.notice-success {
+    border-left-color: #46b450;
+}
+
+.notice-error {
+    border-left-color: #dc3232;
+}
+
+/* Boutons */
+.button {
+    margin-right: 10px;
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .group-teams {
+        grid-template-columns: 1fr;
+    }
+    
+    .qualified-teams {
+        grid-template-columns: 1fr;
+    }
+    
+    .competition-selector select {
+        min-width: 200px;
+    }
+    
+    .groups-config input[type="number"] {
+        width: 60px;
+    }
+}
+
+/* Animations */
+.group {
+    transition: all 0.3s ease;
+}
+
+.group:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.team-checkbox {
+    transition: all 0.2s ease;
+}
+
+/* Placeholder pour drag & drop */
+.team-placeholder {
+    height: 40px;
+    background: #e1e1e1;
+    border: 2px dashed #999;
+    border-radius: 4px;
+    margin: 5px 0;
+}
+
+/* États de chargement */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #0073aa;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Améliorations visuelles */
+.competition-management h2 {
+    color: #0073aa;
+    border-bottom: 2px solid #0073aa;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-content h3 {
+    color: #0073aa;
+    margin-bottom: 20px;
+}
+
+/* Indicateurs de statut */
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-indicator.saved {
+    background: #46b450;
+}
+
+.status-indicator.error {
+    background: #dc3232;
+}
+
+.status-indicator.pending {
+    background: #ffb900;
+}
+
+/* Tooltips */
+.tooltip {
+    position: relative;
+    cursor: help;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+}
+
+/* Validation visuelle */
+.validation-error {
+    border-color: #dc3232 !important;
+    background: #fff5f5 !important;
+}
+
+.validation-success {
+    border-color: #46b450 !important;
+    background: #f7fff7 !important;
+}
+
+/* Auto-sauvegarde */
+.auto-save-indicator {
+    position: fixed;
+    top: 32px;
+    right: 20px;
+    background: #0073aa;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 12px;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.auto-save-indicator.show {
+    opacity: 1;
+}
+
+/* Améliorations pour l'accessibilité */
+.screen-reader-text {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Focus visible */
+.group:focus-within,
+.team-checkbox:focus-within {
+    outline: 2px solid #0073aa;
+    outline-offset: 2px;
+}
+
+/* Mode sombre (si supporté) */
+@media (prefers-color-scheme: dark) {
+    .group {
+        background: #2c2c2c;
+        border-color: #444;
+    }
+    
+    .team-checkbox {
+        background: #333;
+        border-color: #555;
+        color: #fff;
+    }
+    
+    .team-checkbox:hover {
+        background: #444;
+    }
+    
+    .groups-config,
+    .playoffs-config {
+        background: #2c2c2c;
+        border-color: #444;
+    }
+} 
